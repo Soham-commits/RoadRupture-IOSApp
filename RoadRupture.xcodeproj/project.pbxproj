@@ -12,10 +12,7 @@
 		181B99782EE8B90E00C4656C /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 181B99762EE8B2B400C4656C /* LocationService.swift */; };
 		181B997D2EE8C07100C4656C /* AnimatedSplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 181B997C2EE8C07000C4656C /* AnimatedSplashView.swift */; };
 		181B997F2EE8C08900C4656C /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 181B997E2EE8C08700C4656C /* OnboardingView.swift */; };
-		18B1B8FF2EEF3235004C51B5 /* SearchBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18B1B8FE2EEF3231004C51B5 /* SearchBarView.swift */; };
-		18B1B9012EEF323F004C51B5 /* SearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18B1B9002EEF323C004C51B5 /* SearchResultsView.swift */; };
-		18B1B9032EEF34F1004C51B5 /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18B1B8FD2EEF3221004C51B5 /* SearchViewModel.swift */; };
-		18B1B9052EEF38A5004C51B5 /* SearchPillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18B1B9042EEF38A1004C51B5 /* SearchPillView.swift */; };
+		186E85CF2EEF581600D28AFB /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 186E85CE2EEF57D600D28AFB /* SearchViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,10 +22,7 @@
 		181B99762EE8B2B400C4656C /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
 		181B997C2EE8C07000C4656C /* AnimatedSplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedSplashView.swift; sourceTree = "<group>"; };
 		181B997E2EE8C08700C4656C /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
-		18B1B8FD2EEF3221004C51B5 /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
-		18B1B8FE2EEF3231004C51B5 /* SearchBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBarView.swift; sourceTree = "<group>"; };
-		18B1B9002EEF323C004C51B5 /* SearchResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchResultsView.swift; sourceTree = "<group>"; };
-		18B1B9042EEF38A1004C51B5 /* SearchPillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchPillView.swift; sourceTree = "<group>"; };
+		186E85CE2EEF57D600D28AFB /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,9 +69,6 @@
 		181B996B2EE8AE9A00C4656C /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				18B1B9042EEF38A1004C51B5 /* SearchPillView.swift */,
-				18B1B9002EEF323C004C51B5 /* SearchResultsView.swift */,
-				18B1B8FE2EEF3231004C51B5 /* SearchBarView.swift */,
 				181B997E2EE8C08700C4656C /* OnboardingView.swift */,
 				181B997C2EE8C07000C4656C /* AnimatedSplashView.swift */,
 				181B99712EE8AF8F00C4656C /* MapScreen.swift */,
@@ -96,7 +87,7 @@
 		181B996D2EE8AEE600C4656C /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
-				18B1B8FD2EEF3221004C51B5 /* SearchViewModel.swift */,
+				186E85CE2EEF57D600D28AFB /* SearchViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -198,12 +189,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				181B99722EE8AF9100C4656C /* MapScreen.swift in Sources */,
-				18B1B9052EEF38A5004C51B5 /* SearchPillView.swift in Sources */,
-				18B1B9012EEF323F004C51B5 /* SearchResultsView.swift in Sources */,
+				186E85CF2EEF581600D28AFB /* SearchViewModel.swift in Sources */,
 				181B99632EE8ADE400C4656C /* ContentView.swift in Sources */,
 				181B99782EE8B90E00C4656C /* LocationService.swift in Sources */,
-				18B1B8FF2EEF3235004C51B5 /* SearchBarView.swift in Sources */,
-				18B1B9032EEF34F1004C51B5 /* SearchViewModel.swift in Sources */,
 				181B997D2EE8C07100C4656C /* AnimatedSplashView.swift in Sources */,
 				181B997F2EE8C08900C4656C /* OnboardingView.swift in Sources */,
 			);
