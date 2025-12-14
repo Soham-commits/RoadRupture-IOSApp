@@ -20,51 +20,32 @@ struct MapScreen: View {
                         cameraPosition = .region(
                             MKCoordinateRegion(
                                 center: location,
-                                span: MKCoordinateSpan(latitudeDelta: 0.02, longitudeDelta: 0.02)
+                                span: .init(latitudeDelta: 0.01, longitudeDelta: 0.01)
                             )
                         )
                     }
                 }
 
-            VStack(spacing: 0) {
+            VStack(spacing: 8) {
 
-                // 🔍 SEARCH BAR
-                TextField("Search destination", text: $searchVM.query)
-                    .padding(12)
-                    .background(.ultraThinMaterial)
-                    .cornerRadius(14)
-                    .padding()
-                    .onChange(of: searchVM.query) {
-                        showResults = true
-                        searchVM.updateQuery(searchVM.query)
-                    }
-
-                // 📋 RESULTS
+                SearchPillView(
+                    text: $searchVM.query,
+                    isSearching: $showResults,
+                    searchVM: searchVM
+                )
                 if showResults && !searchVM.results.isEmpty {
-                    List(searchVM.results, id: \.self) { item in
-                        Button {
-                            selectResult(item)
-                        } label: {
-                            VStack(alignment: .leading) {
-                                Text(item.title)
-                                    .font(.headline)
-                                Text(item.subtitle)
-                                    .font(.subheadline)
-                                    .foregroundColor(.gray)
-                            }
-                        }
+                    SearchResultsView(results: searchVM.results) { item in
+                        zoomTo(item)
                     }
-                    .frame(maxHeight: 300)
                 }
 
                 Spacer()
             }
-            .padding(.top, 50)
+            .padding(.top, 60)
         }
     }
 
-    // 🎯 ZOOM TO RESULT
-    private func selectResult(_ completion: MKLocalSearchCompletion) {
+    private func zoomTo(_ completion: MKLocalSearchCompletion) {
 
         let request = MKLocalSearch.Request(completion: completion)
 
@@ -74,15 +55,16 @@ struct MapScreen: View {
             let coord = item.placemark.coordinate
 
             DispatchQueue.main.async {
-                withAnimation(.easeInOut) {
+                withAnimation(.easeInOut(duration: 0.3)) {
                     cameraPosition = .region(
                         MKCoordinateRegion(
                             center: coord,
-                            span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+                            span: .init(latitudeDelta: 0.01, longitudeDelta: 0.01)
                         )
                     )
                 }
 
+                // Collapse UI
                 searchVM.query = item.name ?? ""
                 searchVM.results = []
                 showResults = false
